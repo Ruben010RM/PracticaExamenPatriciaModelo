@@ -30,11 +30,13 @@ public class HomeController {
     @Autowired
     AlumnoService alumnoService;
 
+    //El body es un map para pasar sol los datos que queramos, como practicamente todo tiene el metodo toString es muy 
+    //sencillo de utilizar
     @GetMapping("/aprobado/{id}")
     public ResponseEntity<?> getMethodName(@PathVariable Long id) {
-        Map<String, Double> respuesta = new HashMap<>();
-        respuesta.put("ID", Double.parseDouble(id.toString()));
-        respuesta.put("Puntuacion", notaService.obtenerNotaMediaPorAlumno(id));
+        Map<String, String> respuesta = new HashMap<>();
+        respuesta.put("ID", id.toString());
+        respuesta.put("Puntuacion", notaService.obtenerNotaMediaPorAlumno(id).toString());
          return ResponseEntity.ok(respuesta);
     }
     
